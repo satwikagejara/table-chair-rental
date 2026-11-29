@@ -35,6 +35,7 @@ def book():
         if booking:
             _, email_status = email_utils.send_booking_confirmation(customer_email, booking)
 
+    # Reload inventory and bookings so the rendered page reflects the latest saved state.
     items = storage.load_inventory()
     bookings = storage.load_bookings()
     return render_template(

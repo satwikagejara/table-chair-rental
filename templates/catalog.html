@@ -15,6 +15,7 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-6 py-8 space-y-8">
+    <!-- Confirmation banner shown after a successful booking, including email delivery status -->
     {% if booking %}
     <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-emerald-900">
       <p class="font-semibold">Booking Confirmed — Confirmation Code: <span class="font-mono">#{{ booking.booking_id }}</span></p>
@@ -29,6 +30,7 @@
     </div>
     {% endif %}
 
+    <!-- Cancellation banner shown after releasing reserved items back into stock -->
     {% if cancelled %}
     <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-amber-900">
       <p class="font-semibold">Booking Cancelled (#{{ cancelled.booking_id }})</p>
@@ -39,6 +41,7 @@
     </div>
     {% endif %}
 
+    <!-- Validation or lookup error alert -->
     {% if error %}
     <div class="rounded-xl bg-rose-50 border border-rose-200 p-4 text-rose-900">
       <p class="font-semibold">Could Not Complete Request</p>
@@ -46,6 +49,7 @@
     </div>
     {% endif %}
 
+    <!-- Reservation form posting item, event date, quantity, and optional contact details -->
     <section class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
       <h2 class="text-lg font-semibold text-slate-900 mb-4">Reserve Items</h2>
       <form action="/book" method="POST" class="grid grid-cols-1 md:grid-cols-5 gap-4">
@@ -86,6 +90,7 @@
       </form>
     </section>
 
+    <!-- Catalog grid displaying each rental item's vendor, daily rate, and base inventory -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {% for item in items %}
       <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
@@ -107,6 +112,7 @@
       {% endfor %}
     </div>
 
+    <!-- Saved bookings list where users must re-enter the confirmation code to cancel -->
     <section class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
       <h2 class="text-lg font-semibold text-slate-900 mb-3">Saved Bookings ({{ bookings|length }})</h2>
       {% if bookings %}

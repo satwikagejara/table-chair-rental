@@ -59,6 +59,7 @@ def create_booking(item_id, event_date, quantity, customer_name):
         return None, f"Only {available} unit(s) of {item['name']} available on {event_date}."
 
     booking = {
+        # Use an 8-character UUID prefix as a confirmation code.
         "booking_id": str(uuid4())[:8],
         "item_id": item_id,
         "item_name": item["name"],
@@ -77,6 +78,7 @@ def cancel_booking(booking_id, confirm_booking_id=None):
     cleaned_id = (booking_id or "").strip()
     cleaned_confirm = (confirm_booking_id or "").strip()
 
+    # Require the user to enter the matching confirmation code before releasing the booking.
     if not cleaned_id:
         return None, "Booking ID is required to cancel."
 
@@ -86,6 +88,7 @@ def cancel_booking(booking_id, confirm_booking_id=None):
     bookings = load_bookings()
     for idx, b in enumerate(bookings):
         if b.get("booking_id") == cleaned_id:
+            # Removing the booking automatically restores its quantity to get_available_stock.
             removed = bookings.pop(idx)
             save_bookings(bookings)
             return removed, None

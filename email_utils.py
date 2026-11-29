@@ -9,6 +9,7 @@ def send_booking_confirmation(recipient_email, booking):
     if not cleaned_recipient:
         return False, "No email provided; booking saved without email confirmation."
 
+    # Skip sending without failing the reservation if SMTP credentials are not configured locally.
     sender = os.environ.get("MAIL_SENDER", "").strip()
     app_password = os.environ.get("MAIL_APP_PASSWORD", "").strip()
     if not sender or not app_password:
