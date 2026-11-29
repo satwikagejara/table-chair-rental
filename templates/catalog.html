@@ -17,12 +17,15 @@
   <main class="max-w-5xl mx-auto px-6 py-8 space-y-8">
     {% if booking %}
     <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-emerald-900">
-      <p class="font-semibold">Booking Confirmed (#{{ booking.booking_id }})</p>
+      <p class="font-semibold">Booking Confirmed — Confirmation Code: <span class="font-mono">#{{ booking.booking_id }}</span></p>
       <p class="text-sm mt-1">
-        Reserved <strong>{{ booking.quantity }}</strong> × <strong>{{ booking.item_name }}</strong> for
+        Save this code if you need to cancel later. Reserved <strong>{{ booking.quantity }}</strong> × <strong>{{ booking.item_name }}</strong> for
         <strong>{{ booking.event_date }}</strong> (${{ "%.2f"|format(booking.total_price) }} total) under
         <strong>{{ booking.customer_name }}</strong>.
       </p>
+      {% if email_status %}
+      <p class="text-xs mt-2 font-medium">{{ email_status }}</p>
+      {% endif %}
     </div>
     {% endif %}
 
@@ -38,14 +41,14 @@
 
     {% if error %}
     <div class="rounded-xl bg-rose-50 border border-rose-200 p-4 text-rose-900">
-      <p class="font-semibold">Could Not Complete Booking</p>
+      <p class="font-semibold">Could Not Complete Request</p>
       <p class="text-sm mt-1">{{ error }}</p>
     </div>
     {% endif %}
 
     <section class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
       <h2 class="text-lg font-semibold text-slate-900 mb-4">Reserve Items</h2>
-      <form action="/book" method="POST" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <form action="/book" method="POST" class="grid grid-cols-1 md:grid-cols-5 gap-4">
         <div>
           <label for="item_id" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Item</label>
           <select id="item_id" name="item_id" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
@@ -70,7 +73,12 @@
           <input id="customer_name" name="customer_name" type="text" placeholder="Optional" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
         </div>
 
-        <div class="md:col-span-4 flex justify-end">
+        <div>
+          <label for="customer_email" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Email</label>
+          <input id="customer_email" name="customer_email" type="email" placeholder="you@example.com" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+
+        <div class="md:col-span-5 flex justify-end">
           <button type="submit" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-5 py-2.5">
             Book Now
           </button>
@@ -115,9 +123,9 @@
               <input
                 type="text"
                 name="confirm_booking_id"
-                placeholder="Enter ID to confirm"
+                placeholder="Confirmation code"
                 required
-                class="w-36 rounded-md border border-slate-300 px-2 py-1 text-xs"
+                class="w-40 rounded-md border border-slate-300 px-2 py-1 text-xs"
               />
               <button
                 type="submit"
