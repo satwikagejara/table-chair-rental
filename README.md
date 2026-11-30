@@ -57,8 +57,8 @@ python app.py
 
 ### Example Input & Output
 
-- Example Input: Select Black Padded Folding Chair, set Event Date to 2026-11-29, Quantity to 150, Your Name to Satwi, and Email to satwika.gejara@gmail.com, then click Book Now. (will replace with gif from video)
-- Example Output: Displays a booking confirmation banner with a confirmation code (such as #ef4fa2eb), updates data/bookings.json and remaining available stock, and displays the confirmation email status. (will replace with photo/gif from video)
+- Example Input: Select Black Padded Folding Chair, set Event Date to 2026-11-29, Quantity to 150, Your Name to Sarah, and Email to (your email), then click Book Now.
+- Example Output: Displays a booking confirmation banner with a confirmation code (such as #ef4fa2eb), updates data/bookings.json and remaining available stock, and displays the confirmation email status.
 
 ## Roadmap
 
@@ -73,4 +73,4 @@ python app.py
 
 ## Demo
 
-- Video Walkthrough: 
+- Video Walkthrough: https://youtu.be/oum7JQZqDPs
